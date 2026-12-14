@@ -39,36 +39,26 @@ UI strings do **not** contain your complete addon settings, macros, keybindings,
 
 ## Repository Structure
 
-```text
-wow-forever-backups/
-├── pc/                         
-│   ├── wowup-backup/
-│   │   └── wtf_backups/
-│   │       └── <client-id>/
-│   │           └── wtf_*.zip
-│   └── ui-layouts-backup/
-│       └── pc-ui.txt      
-├── mac/
-│   ├── wowup-backup/
-│   │   ├── Addons Backup/
-│   │   │   └── addons-import-text.txt
-│   │   └── Interface Settings Backup/
-│   │       └── wtf_*.zip
-│   └── ui-layouts-backup/
-│       └── mac-ui.txt
-└── steamdeck/                  
-    ├── wowup-backup/
-    │   └── wtf_backups/
-    │       └── <client-id>/
-    │           └── wtf_*.zip
-    └── ui-layouts-backup/
-        └── steamdeck-ui.txt
+Each device uses the following layout:
 
+```text
+<device>/
+├── wowup-backup/
+│   ├── Addons Backup/
+│   │   └── addons-import-text.txt
+│   └── Interface Settings Backup/
+│       └── wtf_*.zip
+└── ui-layouts-backup/
+    └── *.txt
 ```
 
-Use **`pc/` for Blastoise** and **`steamdeck/` for Steam Deck**. The similarly named `blastoise/` and `steam-deck/` folders are currently placeholders; don't split active backups across both spellings.
+| Source | Responsibility |
+| --- | --- |
+| [`pc/`](pc/) | Blastoise (Windows 11) backups; primary UI export `pc-ui.txt` |
+| [`mac/`](mac/) | Mac backups; UI exports include `mac-ui.txt` and `pc-ui.txt` |
+| [`steamdeck/`](steamdeck/) | Steam Deck backups; primary UI export `steamdeck-ui.txt` |
 
-Empty directories are preserved with `.gitkeep` files.
+Use `pc/` for Blastoise and `steamdeck/` for Steam Deck. Avoid alternate device-folder spellings so active backups remain organized consistently. Git tracks `.gitkeep` placeholder files where present; it does not track empty directories by themselves.
 
 ## Creating a Backup
 
@@ -90,7 +80,7 @@ If you use different keyboard-and-mouse and gamepad layouts, export them into se
 
 1. In WoWUp, select **World of Warcraft: Forever**.
 2. Open **My Addons → Import / Export Addons** and select **Export**.
-3. Copy the addon string to a plain-text file under that device's `wowup-backup/` folder. On Mac, the existing location is `Addons Backup/addons-import-text.txt`.
+3. Copy the addon string to a plain-text file under that device's `wowup-backup/` folder. Use the existing `Addons Backup/addons-import-text.txt` location on each device.
 4. Update the export when you add or remove addons.
 
 ### 3. Create a WoWUp settings backup
@@ -171,6 +161,10 @@ Keep older backups so previous versions remain recoverable. Periodically test th
 - Addon-list exports record what to install, not the installed files. Steam Input controller mappings are **not** included.
 - Repeated ZIP backups can make Git history grow quickly. GitHub blocks regular Git files larger than **100 MiB**; consider Release attachments if archives become too large.
 - WoWUp backups can contain account identifiers, character names, or sensitive addon data. **Keep the GitHub repository private**, use two-factor authentication, and never commit passwords, tokens, or private SSH keys.
+
+## Validation Status
+
+The tracked directory structure and backup filenames were checked against the repository tree. Backup contents, restore behavior, current WoWUp and Blizzard interfaces, and external resource links were not independently tested during this documentation review. No backup archives or exported settings were opened or modified.
 
 ## Resources
 
